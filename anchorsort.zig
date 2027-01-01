@@ -10,8 +10,6 @@ const LARGE: usize = 64;
 /// must be power of two, sqrt(LARGE)
 const SMALL: usize = 8;
 
-/// Bottom-up merge sort,
-/// merge runs runs of length 1, 2, 4, 8 ...
 pub fn anchorsort(
     comptime T: type,
     items: []T,
@@ -151,9 +149,6 @@ fn rearrangeBlocks(
     // Sort the blocks by their anchor elements.
     for (left_blocks..whole_blocks) |i| {
         const start = sortIdx(T, B, items, left_blocks, i, lessThan);
-        // ISSUE: This is meant to detect a cycle not yet processed,
-        // but comparing element values does not reliably show that.
-        // Can fail with duplicate keys,
         if (lessThan(items[i * B], items[start * B + 2])) {
             var to = start;
             while (to != i) {
